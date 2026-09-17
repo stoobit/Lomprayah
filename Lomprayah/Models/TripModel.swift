@@ -26,18 +26,19 @@ struct TripModel: Codable {
     let benefits: [String]
 }
 
-func prepareTripRequestURL(sourceID SID: Int, destinationID DID: Int, date: Date) -> URL? {
-    let path = "https://lomprayah.com/api/quota"
-    let date = date.formatted(.iso8601.year().month().day().dateSeparator(.dash))
-    
-    let url = "\(path)?sourceStationId=\(SID)&destinationStationId=\(DID)&travelDate=\(date)"
-    return URL(string: url)
+enum URLComposer {
+    static func tripRequestURL(sourceID SID: String, destinationID DID: String, date: Date) -> URL? {
+        let path = "https://lomprayah.com/api/quota"
+        let date = date.formatted(.iso8601.year().month().day().dateSeparator(.dash))
+        
+        let url = "\(path)?sourceStationId=\(SID)&destinationStationId=\(DID)&travelDate=\(date)"
+        return URL(string: url)
+    }
 }
 
-
-#Playground("URL Composition") {
+#Playground {
     let date = Calendar.current.date(byAdding: .day, value: 10, to: .now) ?? .now
-    guard let url = prepareTripRequestURL(sourceID: 10, destinationID: 11, date: date) else {
+    guard let url = URLComposer.tripRequestURL(sourceID: "10", destinationID: "11", date: date) else {
         return
     }
     
@@ -54,10 +55,4 @@ func prepareTripRequestURL(sourceID SID: Int, destinationID DID: Int, date: Date
     let result = try decoder.decode(Payload.self, from: data)
     
     print(result)
-}
-
-#Playground("Station ID Mapping") {
-    for i in 0...20 {
-        
-    }
 }
