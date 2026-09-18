@@ -1,0 +1,109 @@
+{
+  "backgroundColor" : "rgb(255,255,255)",
+  "barcodes" : [
+    {
+      "_id" : "967AEA9C-8069-44AE-B9C2-38CE51DF5BB1",
+      "altText" : "09849384949",
+      "format" : "PKBarcodeFormatQR",
+      "message" : "09849384949",
+      "messageEncoding" : "iso-8859-1"
+    }
+  ],
+  "boardingPass" : {
+    "auxiliaryFields" : [
+      {
+        "_id" : "35C4D890-97D0-4592-A332-299A684E9862",
+        "key" : "from-pier",
+        "label" : "Pier",
+        "textAlignment" : "PKTextAlignmentNatural",
+        "value" : "Bangrak"
+      },
+      {
+        "_id" : "DA83540E-DEAD-4BED-8997-6377B5D920DE",
+        "key" : "to-pier",
+        "label" : "Pier",
+        "textAlignment" : "PKTextAlignmentRight",
+        "value" : "Thong Sala"
+      }
+    ],
+    "backFields" : [
+      {
+        "_id" : "61779EFA-CA0A-4DDE-AA51-5310F58E4DB9",
+        "key" : "number",
+        "label" : "BOOKING NUMBER",
+        "textAlignment" : "PKTextAlignmentNatural",
+        "value" : "9849384949"
+      },
+      {
+        "_id" : "4AC8909A-4A41-4406-BA3F-EC78FE12D742",
+        "key" : "source",
+        "label" : "FROM",
+        "textAlignment" : "PKTextAlignmentNatural",
+        "value" : "Koh Samui (Bangrak Pier)"
+      },
+      {
+        "_id" : "976CBF6A-94E4-4E42-9C28-32720AC33719",
+        "key" : "destination",
+        "label" : "TO",
+        "textAlignment" : "PKTextAlignmentNatural",
+        "value" : "Koh Phangan"
+      }
+    ],
+    "headerFields" : [
+      {
+        "_id" : "02D0CC76-D97B-4017-BDDF-DF09793ADC96",
+        "dateStyle" : "PKDateStyleMedium",
+        "ignoresTimeZone" : false,
+        "isRelative" : false,
+        "key" : "date",
+        "textAlignment" : "PKTextAlignmentRight",
+        "value" : "2026-09-18T15:23:12Z"
+      }
+    ],
+    "primaryFields" : [
+      {
+        "_id" : "76D998E0-FF08-4674-93F5-0B9CAE11F5F1",
+        "key" : "from",
+        "label" : "Koh Samui ",
+        "value" : "08:00"
+      },
+      {
+        "_id" : "66205790-97BD-4041-9130-C6E971F5E5E9",
+        "key" : "to",
+        "label" : "Koh  Phangan",
+        "textAlignment" : "PKTextAlignmentNatural",
+        "value" : "08:30"
+      }
+    ],
+    "secondaryFields" : [
+      {
+        "_id" : "6707E0B3-49B4-435F-B860-9059E785792B",
+        "key" : "passenger",
+        "label" : "Passenger name",
+        "textAlignment" : "PKTextAlignmentNatural",
+        "value" : "Mr. Till Felix Brügmann"
+      }
+    ],
+    "transitType" : "PKTransitTypeBoat"
+  },
+  "description" : "Lomprayah ",
+  "featuredActions" : [
+    {
+      "_id" : "74807C45-1228-49B6-BC4A-F0049EBDCC07",
+      "identifier" : "direction-action",
+      "placeIdentifier" : "I915A750F9BE6B816",
+      "type" : "place"
+    },
+    {
+      "_id" : "F5174553-1DC1-4AED-A9FD-741966456276",
+      "identifier" : "action-schedule",
+      "type" : "viewSchedule",
+      "url" : "https:\/\/"
+    }
+  ],
+  "formatVersion" : 1,
+  "organizationName" : "Lomprayah",
+  "passTypeIdentifier" : "pass.com.stoobit.lomprayah",
+  "serialNumber" : "",
+  "teamIdentifier" : "X8ZDMM9V4U"
+}
