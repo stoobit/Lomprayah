@@ -68,8 +68,8 @@ struct FirstTabView: View {
             self.imageWidth = value
         }
         .task {
-            isSuccessful = await manager
-                .fetchRecommendations()
+            async let _ = manager.fetchRecommendations()
+            isSuccessful = await manager.fetchRecommendations()
         }
     }
     

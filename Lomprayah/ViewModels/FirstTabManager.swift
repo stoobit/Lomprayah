@@ -9,9 +9,12 @@ import Foundation
 import SwiftUI
 
 @Observable final class FirstTabManager {
+    static let url = URL.documentsDirectory.appending(path: "timetable.pdf")
+    
     var selectedTab: TabType = .fromBangkok
     var tabs: [TabType: [RecommendedModel]] = [:]
     
+    @discardableResult
     func fetchRecommendations() async -> Bool {
         do {
             let string = "https://lomprayah.com/api/ferry-schedule-panel"
@@ -36,6 +39,19 @@ import SwiftUI
         }
         
         return true
+    }
+    
+    @concurrent func fetchPDF() async {
+        do {
+            if await FileManager.default.fileExists(atPath: FirstTabManager.url.path()) {
+                return
+            }
+            
+            if let url = URL(string: "https://cdnm.heyzine.com/files/uploaded/15c14f82883e25cc5239e9dc9760b05fce1325b6-82.pdf") {
+                let (temporaryURL, _) = try await URLSession.shared.download(from: url)
+                try await FileManager.default.moveItem(at: temporaryURL, to: FirstTabManager.url)
+            }
+        } catch {  }
     }
     
     enum TabType: Hashable {

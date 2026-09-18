@@ -46,8 +46,6 @@ fileprivate struct PDFViewContainer: View {
 }
 
 fileprivate struct PDFViewRepresentable: UIViewRepresentable {
-    let url = URL(string: "https://cdnm.heyzine.com/files/uploaded/15c14f82883e25cc5239e9dc9760b05fce1325b6-82.pdf")
-    
     func makeUIView(context: Context) -> some UIView {
         let view = PDFView()
         
@@ -55,10 +53,7 @@ fileprivate struct PDFViewRepresentable: UIViewRepresentable {
         view.displayDirection = .vertical
         view.displayMode = .singlePageContinuous
         
-        if let url = self.url {
-            view.document = PDFDocument(url: url)
-        }
-        
+        view.document = PDFDocument(url: FirstTabManager.url)
         return view
     }
     
