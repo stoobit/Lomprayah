@@ -15,6 +15,9 @@ struct ContentView: View {
                 ThirdTabView()
             }
         }
+        .tabViewBottomAccessory {
+            Text("Hello, world")
+        }
     }
 }
 
