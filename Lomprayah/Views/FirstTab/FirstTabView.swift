@@ -8,26 +8,27 @@
 import SwiftUI
 
 struct FirstTabView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var refetchID: UUID = UUID()
+    
     @State private var manager = FirstTabManager()
     typealias Tab = FirstTabManager.TabType
     
     @State private var scrollOffset: CGFloat = 0
     @State private var imageWidth: CGFloat = 0
     
-    @State private var isSuccessful: Bool?
-    
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack {
-                   FTHeaderImageView(width: imageWidth, height: imageHeight)
+                    FTHeaderImageView(width: imageWidth, height: imageHeight)
                         .offset(y: scrollOffset < 0 ? scrollOffset : 0)
-
+                    
                     VStack(spacing: 37) {
                         FTHeaderTextView()
                         
                         VStack(spacing: 20) {
-                            if isSuccessful == true {
+                            if manager.isSuccessful == true {
                                 VStack(spacing: 20) {
                                     Picker("", selection: $manager.selectedTab.animation()) {
                                         Text("From Bangkok")
@@ -52,7 +53,7 @@ struct FirstTabView: View {
                     .scenePadding()
                 }
             }
-            .animation(.default, value: isSuccessful)
+            .animation(.default, value: manager.isSuccessful)
             .scrollIndicators(.hidden)
             .background(.background.secondary)
             .ignoresSafeArea(.all, edges: .top)
@@ -67,9 +68,14 @@ struct FirstTabView: View {
         } action: { value in
             self.imageWidth = value
         }
-        .task {
-            async let _ = manager.fetchRecommendations()
-            isSuccessful = await manager.fetchRecommendations()
+        .onChange(of: scenePhase) {
+            if scenePhase == .active {
+                refetchID = UUID()
+            }
+        }
+        .task(id: refetchID) {
+            manager.isSuccessful = await manager.fetchRecommendations()
+            await manager.fetchPDF()
         }
     }
     

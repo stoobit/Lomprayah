@@ -14,6 +14,8 @@ import SwiftUI
     var selectedTab: TabType = .fromBangkok
     var tabs: [TabType: [RecommendedModel]] = [:]
     
+    var isSuccessful: Bool? = nil
+    
     @discardableResult
     func fetchRecommendations() async -> Bool {
         do {
