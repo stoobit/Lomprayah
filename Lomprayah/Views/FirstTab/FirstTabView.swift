@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct FirstTabView: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var refreshID: UUID = UUID()
+    
     @State private var manager = FirstTabManager()
     typealias Tab = FirstTabManager.TabType
     
@@ -66,7 +69,12 @@ struct FirstTabView: View {
         } action: { value in
             self.imageWidth = value
         }
-        .task {
+        .onChange(of: scenePhase) {
+            if scenePhase == .active {
+                self.refreshID = UUID()
+            }
+        }
+        .task(id: refreshID) {
             manager.isSuccessful = await manager.fetchRecommendations()
             await manager.fetchPDF()
         }
