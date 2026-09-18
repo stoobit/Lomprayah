@@ -18,7 +18,7 @@ struct RecommendedModel: Codable, Identifiable {
     var destinationStationId: Int
     
     var departures: [String]
-    var nextDeparture: String
+    var nextDeparture: String?
     
     var isAllPast: Bool
 }
