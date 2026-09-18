@@ -15,9 +15,10 @@ struct ContentView: View {
                 ThirdTabView()
             }
         }
-        .tabViewBottomAccessory {
-            Text("Hello, world")
-        }
+//        .tabBarMinimizeBehavior(.onScrollDown)
+//        .tabViewBottomAccessory(isEnabled: true) {
+//            WeatherMiniView()
+//        }
     }
 }
 

@@ -19,6 +19,7 @@ struct FirstTabView: View {
             ScrollView {
                 VStack {
                     FTHeaderImageView(width: imageWidth, height: imageHeight)
+                        .clipShape(ConcentricRectangle(corners: .concentric, isUniform: false))
                         .offset(y: scrollOffset < 0 ? scrollOffset : 0)
                     
                     VStack(spacing: 37) {
