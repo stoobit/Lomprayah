@@ -1,17 +1,19 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedTab: Tab = .second
+    
     var body: some View {
-        TabView {
-            Tab("Home", systemImage: "house") {
+        TabView(selection: $selectedTab) {
+            SwiftUI::Tab("Home", systemImage: "house", value: .first) {
                 FirstTabView()
             }
             
-            Tab("Book Ferry", systemImage: "ferry") {
+            SwiftUI::Tab("Book Ferry", systemImage: "ferry", value: .second) {
                 SecondTabView()
             }
             
-            Tab("My Bookings", systemImage: "mail.stack") {
+            SwiftUI::Tab("My Bookings", systemImage: "mail.stack", value: .third) {
                 ThirdTabView()
             }
         }
@@ -19,6 +21,10 @@ struct ContentView: View {
 //        .tabViewBottomAccessory(isEnabled: true) {
 //            WeatherMiniView()
 //        }
+    }
+    
+    enum Tab: Hashable {
+        case first, second, third
     }
 }
 

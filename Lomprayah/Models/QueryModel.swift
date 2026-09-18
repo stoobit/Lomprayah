@@ -8,14 +8,16 @@
 import SwiftUI
 import Foundation
 
-struct QueryModel {
+@Observable final class QueryModel {
     // MARK: - Trip Type
     var tripType: TripType = .oneWay
     
-    enum TripType: LocalizedStringKey {
+    enum TripType: LocalizedStringKey, CaseIterable, Identifiable {
+        var id: Int { self.hashValue }
+        
         case oneWay = "One Way"
         case roundTrip = "Round Trip"
-        case multiDestination = "Multi-Destination"
+        case multiDestination = "Multi-Dest."
     }
     
     // MARK: - Passengers
@@ -27,12 +29,15 @@ struct QueryModel {
     }
     
     // MARK: - Crossings
-    var crossings: [CrossingModel]
+    var crossings: [CrossingModel] = [
+        CrossingModel(), CrossingModel()
+    ]
     
-    struct CrossingModel {
-        var date: Date
+    @Observable final class CrossingModel: Identifiable {
+        let id: UUID = UUID()
+        var date: Date = .now
         
-        var sourceStation: String
-        var destinationStation: String
+        var sourceStation: String = ""
+        var destinationStation: String = ""
     }
 }
