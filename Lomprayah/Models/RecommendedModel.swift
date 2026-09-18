@@ -8,7 +8,9 @@
 import Foundation
 import Playgrounds
 
-struct RecommendedModel: Codable {
+struct RecommendedModel: Codable, Identifiable {
+    var id: String { "\(sourceStationId)>\(destinationStationId)" }
+    
     var sourceStation: String
     var destinationStation: String
     
