@@ -23,6 +23,7 @@ struct FirstTabView: View {
                 VStack {
                     FTHeaderImageView(width: imageWidth, height: imageHeight)
                         .clipShape(ConcentricRectangle(corners: .concentric, isUniform: false))
+                        .backgroundExtensionEffect()
                         .offset(y: scrollOffset < 0 ? scrollOffset : 0)
                     
                     VStack(spacing: 37) {
