@@ -23,7 +23,7 @@ import Foundation
     // MARK: - Passengers
     var passengers: PassengersModel = .init()
     
-    struct PassengersModel {
+    struct PassengersModel: Equatable {
         var adult: Int = 1 /// Age 11 and over
         var child: Int = 0 /// Age 2 - 11
     }

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct STSearchButton: View {
+    @Bindable var query: QueryModel
     var action: () -> Void
     
     var body: some View {

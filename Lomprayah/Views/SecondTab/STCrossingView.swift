@@ -14,29 +14,8 @@ struct STCrossingView: View {
     var body: some View {
         VStack(spacing: 1) {
             HStack(spacing: 1) {
-                VStack {
-                    Text("FROM")
-                        .font(.footnote)
-                        .foregroundStyle(Color.secondary)
-                    
-                    Text("Koh Samui")
-                        .fontWeight(.semibold)
-                }
-                .padding()
-                .frame(maxWidth: .infinity)
-                .background(.background.secondary)
-                
-                VStack {
-                    Text("TO")
-                        .font(.footnote)
-                        .foregroundStyle(Color.secondary)
-                    
-                    Text("Koh Phangan")
-                        .fontWeight(.semibold)
-                }
-                .padding()
-                .frame(maxWidth: .infinity)
-                .background(.background.secondary)
+                STLocationPicker(label: "FROM", selectedLocation: $crossing.sourceStation)
+                STLocationPicker(label: "TO", selectedLocation: $crossing.destinationStation)
             }
             .overlay {
                 let singleArrow: Bool = crossing.type != .primary || query.tripType != .roundTrip
@@ -90,6 +69,5 @@ struct STCrossingView: View {
             )
         )
         .modifier(STSwipeAction(isEnabled: crossing.type == .other))
-        
     }
 }
