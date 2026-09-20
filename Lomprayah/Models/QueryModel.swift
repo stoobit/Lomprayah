@@ -30,14 +30,23 @@ import Foundation
     
     // MARK: - Crossings
     var crossings: [CrossingModel] = [
-        CrossingModel(), CrossingModel()
+        CrossingModel(.primary), CrossingModel(.secondary)
     ]
     
     @Observable final class CrossingModel: Identifiable {
+        var type: CrossingType
+        
+        init() { self.type = .other }
+        init(_ type: CrossingType) { self.type = type }
+        
         let id: UUID = UUID()
         var date: Date = .now
         
         var sourceStation: String = ""
         var destinationStation: String = ""
+        
+        enum CrossingType: Equatable {
+            case primary, secondary, other
+        }
     }
 }
