@@ -32,6 +32,7 @@ struct FTHeaderTextView: View {
                     .foregroundStyle(Color.brandRed)
                     .italic()
                     .bold()
+                    .padding(.top, -15)
             }
             .environment(\.dynamicTypeSize, .medium)
             
@@ -48,4 +49,9 @@ struct FTHeaderTextView: View {
             .frame(maxWidth: .infinity)
         }
     }
+}
+
+
+#Preview {
+    ContentView()
 }
