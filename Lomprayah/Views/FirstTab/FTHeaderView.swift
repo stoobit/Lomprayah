@@ -21,20 +21,8 @@ struct FTHeaderImageView: View {
 struct FTHeaderTextView: View {
     var body: some View {
         VStack {
-            VStack(alignment: .center, spacing: 0) {
-                Text("Lomprayah".uppercased())
-                    .foregroundStyle(Color.brandBlue)
-                    .font(.largeTitle)
-                    .italic()
-                    .bold()
-                
-                Text("High Speed Catamaran".uppercased())
-                    .foregroundStyle(Color.brandRed)
-                    .italic()
-                    .bold()
-                    .padding(.top, -15)
-            }
-            .environment(\.dynamicTypeSize, .medium)
+            Text(attributedString)
+                .environment(\.dynamicTypeSize, .medium)
             
             HStack {
                 VStack { Divider() }
@@ -48,6 +36,18 @@ struct FTHeaderTextView: View {
             }
             .frame(maxWidth: .infinity)
         }
+    }
+    
+    var attributedString: AttributedString {
+        var attributedString1 = AttributedString("Lomprayah".uppercased())
+        attributedString1.font = .largeTitle.bold().italic()
+        attributedString1.foregroundColor = .brandBlue
+        
+        var attributedString2 = AttributedString("High Speed Catamaran".uppercased())
+        attributedString2.font = .body.bold().italic()
+        attributedString2.foregroundColor = .brandRed
+        
+        return attributedString1 + AttributedString("\n") + attributedString2
     }
 }
 
