@@ -19,3 +19,26 @@ struct ThirdTabView: View {
 #Preview {
     ThirdTabView()
 }
+
+//VStack {
+//    VStack { }
+//        .frame(maxWidth: .infinity)
+//        .frame(height: height, alignment: .bottom)
+//        .glassEffect(
+//            .regular, in: .rect
+//        )
+//        .background {
+//            Image(.header)
+//                .resizable()
+//                .scaledToFill()
+//                .frame(height: height)
+//
+//        }
+//
+//    Spacer()
+//
+//
+//}
+//.frame(maxWidth: .infinity, maxHeight: .infinity)
+//.background(.background.secondary)
+//.ignoresSafeArea()

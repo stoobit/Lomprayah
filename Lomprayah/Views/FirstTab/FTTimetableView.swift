@@ -13,7 +13,7 @@ struct FTTimetableView: View {
     
     var body: some View {
         Button(action: { isPresented.toggle() }) {
-            Text("Timetable")
+            Label("Timetable", systemImage: "calendar")
                 .font(.headline)
                 .padding(7)
         }
