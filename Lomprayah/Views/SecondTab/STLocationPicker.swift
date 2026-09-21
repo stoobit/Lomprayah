@@ -29,7 +29,7 @@ struct STLocationPicker: View {
             .background(.background.secondary)
         }
         .sheet(isPresented: $isPresented) {
-            STLocationPickerView(onSelection: { _ in })
+            STLocationPickerView(selectedLocation: $selectedLocation)
         }
     }
     
@@ -41,16 +41,36 @@ struct STLocationPicker: View {
 
 fileprivate struct STLocationPickerView: View {
     @Environment(\.dismiss) private var dismiss
-    var onSelection: (String) -> Void
+
+    @State private var payload: Payload?
+    @Binding var selectedLocation: String
     
     var body: some View {
         NavigationStack {
             List {
-                Picker("", selection: .constant(true)) {
-                    Text("Hello, World")
+                ForEach(payload?.groups ?? []) { group in
+                    Section(group.name) {
+                        Picker("", selection: $selectedLocation) {
+                            ForEach(group.items) { station in
+                                Text(station.name)
+                                    .tag(station.name)
+                            }
+                        }
+                        .labelsHidden()
+                        .pickerStyle(.inline)
+                    }
                 }
-                .labelsHidden()
-                .pickerStyle(.inline)
+                
+                Section {
+                    Picker("", selection: $selectedLocation) {
+                        ForEach(payload?.items ?? []) { station in
+                            Text(station.name)
+                                .tag(station.name)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.inline)
+                }
             }
             .navigationTitle("Destination")
             .toolbar {
@@ -61,5 +81,29 @@ fileprivate struct STLocationPickerView: View {
                 }
             }
         }
+        .task { await fetch() }
+        .onChange(of: selectedLocation) { dismiss() }
+    }
+    
+    private func fetch() async {
+        do {
+            guard let url = URL(string: "https://lomprayah.com/api/source-station") else {
+                return
+            }
+            
+            let (data, _) = try await URLSession.shared.data(from: url)
+            
+            let decoder = JSONDecoder()
+            self.payload = try? decoder.decode(Payload.self, from: data)
+        } catch {
+            
+        }
+    }
+    
+    private struct Payload: Codable {
+        let items: [StationModel]
+        let groups: [StationGroupModel]
+        
+        let error: String?
     }
 }
