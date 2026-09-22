@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct STLocationPicker: View {
+    @State private var isPresented: Bool = false
+    
     var label: LocalizedStringKey
     @Binding var selectedLocation: String
-    
-    @State private var isPresented: Bool = false
     
     var body: some View {
         Button(action: { isPresented.toggle() }) {
@@ -21,6 +21,7 @@ struct STLocationPicker: View {
                     .foregroundStyle(Color.secondary)
                 
                 Text(location)
+                    .lineLimit(1)
                     .fontWeight(.semibold)
                     .foregroundStyle(Color.primary)
             }

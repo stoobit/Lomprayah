@@ -56,11 +56,12 @@ struct SecondTabView: View {
                 .safeAreaBar(edge: .bottom) {
                     STSearchButton(query: query, action: {})
                         .offset(y: isDisabled ? (proxy.safeAreaInsets.bottom * 2) : 0)
-                        .animation(.bouncy, value: query.passengers.adult)
+                        .animation(.bouncy, value: isDisabled)
                 }
             }
         }
         .onChange(of: query.passengers, reevaluate)
+        .onChange(of: query.tripType, reevaluate)
     }
     
     private func reevaluate() {
