@@ -52,6 +52,7 @@ struct SecondTabView: View {
                 .scrollIndicators(.hidden)
                 .navigationTitle("Book Ferry")
                 .background(.background.secondary)
+                .navigationBarTitleDisplayMode(.inline)
                 .scrollEdgeEffectStyle(.soft, for: .bottom)
                 .safeAreaBar(edge: .bottom) {
                     STSearchButton(query: query, action: {})

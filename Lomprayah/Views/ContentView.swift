@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var selectedTab: Tab = .second
+    @State private var selectedTab: Tab = .first
     
     var body: some View {
         TabView(selection: $selectedTab) {
