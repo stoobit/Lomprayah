@@ -1,5 +1,5 @@
 //
-//  WeatherMiniView.swift
+//  WTMiniView.swift
 //  Lomprayah
 //
 //  Created by Till Brügmann on 18.09.26.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct WeatherMiniView: View {
+struct WTMiniView: View {
     @Namespace private var namespace
     @State private var isPresented: Bool = false
     
@@ -46,7 +46,7 @@ struct WeatherMiniView: View {
         }
         .matchedTransitionSource(id: "source", in: namespace)
         .fullScreenCover(isPresented: $isPresented) {
-            WeatherView()
+            WeatherTabView()
                 .navigationTransition(.zoom(sourceID: "source", in: namespace))
         }
     }

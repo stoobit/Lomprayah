@@ -22,8 +22,8 @@ struct STSearchButton: View {
         .buttonSizing(.flexible)
         .tint(.brandRed)
         .scenePadding()
-        .navigationDestination(isPresented: $isPresented) {
-            Text("Hi")
+        .fullScreenCover(isPresented: $isPresented) {
+            SRView()
         }
     }
 }

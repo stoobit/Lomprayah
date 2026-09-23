@@ -60,7 +60,7 @@ struct SecondTabView: View {
                 .navigationTitle("Book Ferry")
                 .background(.background.secondary)
                 .navigationBarTitleDisplayMode(.inline)
-                .scrollEdgeEffectStyle(.soft, for: .bottom)
+                .scrollEdgeEffectStyle(.soft, for: .all)
                 .safeAreaBar(edge: .bottom) {
                     STSearchButton(query: query)
                         .offset(y: isDisabled ? (proxy.safeAreaInsets.bottom * 2) : 0)
@@ -72,6 +72,7 @@ struct SecondTabView: View {
         .onChange(of: query.passengers, reevaluate)
         .onChange(of: query.tripType, reevaluate)
         .task { await manager.fetchStations() }
+        .environment(manager)
     }
     
     private func reevaluate() {

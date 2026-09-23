@@ -73,6 +73,7 @@ fileprivate struct STLocationPickerView: View {
 //                    .pickerStyle(.inline)
 //                }
             }
+            .environment(\.defaultMinListRowHeight, 65)
             .scrollIndicators(.hidden)
             .navigationTitle("Destination")
             .toolbar {
