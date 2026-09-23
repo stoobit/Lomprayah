@@ -43,27 +43,14 @@ struct SecondTabView: View {
                         .clipShape(.rect(cornerRadius: 25))
                         
                         ForEach(crossings) {
-                            switch $0.type {
-                            case .addButton:
-                                Button(action: {}) {
-                                    Image(systemName: "plus")
-                                        .fontWeight(.semibold)
-                                        .imageScale(.large)
-                                        .padding()
-                                        .background(in: Circle())
-                                        .backgroundStyle(.background.secondary)
-                                }
-                                .transition(
-                                    .asymmetric(
-                                        insertion: .push(from: .bottom),
-                                        removal: .push(from: .top)
-                                    )
-                                )
-                            default:
-                                STCrossingView(query: query, crossing: $0)
-                                    .onChange(of: $0.sourceStation, reevaluate)
-                                    .onChange(of: $0.destinationStation, reevaluate)
-                            }
+                            STCrossingView(query: query, crossing: $0)
+                                .onChange(of: $0.sourceStation, reevaluate)
+                                .onChange(of: $0.destinationStation, reevaluate)
+                        }
+                        
+                        if query.tripType == .multiDestination {
+                            STAddButton(query: query)
+                                .zIndex(-1)
                         }
                     }
                     .scenePadding()
@@ -81,6 +68,7 @@ struct SecondTabView: View {
                 }
             }
         }
+        .onChange(of: query.crossings.count, reevaluate)
         .onChange(of: query.passengers, reevaluate)
         .onChange(of: query.tripType, reevaluate)
         .task { await manager.fetchStations() }
@@ -110,12 +98,11 @@ struct SecondTabView: View {
     }
     
     private var crossings: [QueryModel.CrossingModel] {
-        if query.tripType != .multiDestination { return [query.crossings[0]] }
+        if query.tripType != .multiDestination {
+            return [query.crossings[0]]
+        }
         
-        var crossings = query.crossings
-        crossings.append(QueryModel.CrossingModel(.addButton))
-        
-        return crossings
+        return query.crossings
     }
 }
 
