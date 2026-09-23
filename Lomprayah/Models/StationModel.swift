@@ -8,7 +8,7 @@
 import Foundation
 import Playgrounds
 
-struct StationModel: Codable, Identifiable {
+struct StationModel: Codable, Hashable, Identifiable {
     let id: String
     let name: String
     

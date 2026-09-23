@@ -42,11 +42,12 @@ import Foundation
         let id: UUID = UUID()
         var date: Date = .now
         
-        var sourceStation: String = ""
-        var destinationStation: String = ""
+        var sourceStation: StationModel?
+        var destinationStation: StationModel?
         
         enum CrossingType: Equatable {
             case primary, secondary, other
+            case addButton
         }
     }
 }

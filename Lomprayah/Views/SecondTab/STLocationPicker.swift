@@ -11,7 +11,7 @@ struct STLocationPicker: View {
     @State private var isPresented: Bool = false
     
     var label: LocalizedStringKey
-    @Binding var selectedLocation: String
+    @Binding var selectedLocation: StationModel?
     
     var body: some View {
         Button(action: { isPresented.toggle() }) {
@@ -35,7 +35,7 @@ struct STLocationPicker: View {
     }
     
     var location: LocalizedStringKey {
-        return selectedLocation.isEmpty ? "Select" : "\(selectedLocation)"
+        return selectedLocation == nil ? "Select" : "\(selectedLocation?.name ?? "")"
     }
 }
 
@@ -44,7 +44,7 @@ fileprivate struct STLocationPickerView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var payload: Payload?
-    @Binding var selectedLocation: String
+    @Binding var selectedLocation: StationModel?
     
     var body: some View {
         NavigationStack {
@@ -54,7 +54,7 @@ fileprivate struct STLocationPickerView: View {
                         Picker("", selection: $selectedLocation) {
                             ForEach(group.items) { station in
                                 Text(station.name)
-                                    .tag(station.name)
+                                    .tag(station)
                             }
                         }
                         .labelsHidden()
@@ -62,17 +62,18 @@ fileprivate struct STLocationPickerView: View {
                     }
                 }
                 
-                Section {
-                    Picker("", selection: $selectedLocation) {
-                        ForEach(payload?.items ?? []) { station in
-                            Text(station.name)
-                                .tag(station.name)
-                        }
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.inline)
-                }
+//                Section {
+//                    Picker("", selection: $selectedLocation) {
+//                        ForEach(payload?.items ?? []) { station in
+//                            Text(station.name)
+//                                .tag(station.name)
+//                        }
+//                    }
+//                    .labelsHidden()
+//                    .pickerStyle(.inline)
+//                }
             }
+            .scrollIndicators(.hidden)
             .navigationTitle("Destination")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -82,17 +83,13 @@ fileprivate struct STLocationPickerView: View {
                 }
             }
         }
-        .task { await fetch() }
         .onChange(of: selectedLocation) { dismiss() }
+        .task { fetch() }
     }
     
-    private func fetch() async {
+    private func fetch() {
         do {
-            guard let url = URL(string: "https://lomprayah.com/api/source-station") else {
-                return
-            }
-            
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let data = try Data(contentsOf: SecondTabManager.url)
             
             let decoder = JSONDecoder()
             self.payload = try? decoder.decode(Payload.self, from: data)

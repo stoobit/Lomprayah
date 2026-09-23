@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct SecondTabView: View {
+    @State private var manager = SecondTabManager()
+    
     @State private var query: QueryModel = .init()
     @State private var isDisabled: Bool = true
     
@@ -41,9 +43,27 @@ struct SecondTabView: View {
                         .clipShape(.rect(cornerRadius: 25))
                         
                         ForEach(crossings) {
-                            STCrossingView(query: query, crossing: $0)
-                                .onChange(of: $0.sourceStation, reevaluate)
-                                .onChange(of: $0.destinationStation, reevaluate)
+                            switch $0.type {
+                            case .addButton:
+                                Button(action: {}) {
+                                    Image(systemName: "plus")
+                                        .fontWeight(.semibold)
+                                        .imageScale(.large)
+                                        .padding()
+                                        .background(in: Circle())
+                                        .backgroundStyle(.background.secondary)
+                                }
+                                .transition(
+                                    .asymmetric(
+                                        insertion: .push(from: .bottom),
+                                        removal: .push(from: .top)
+                                    )
+                                )
+                            default:
+                                STCrossingView(query: query, crossing: $0)
+                                    .onChange(of: $0.sourceStation, reevaluate)
+                                    .onChange(of: $0.destinationStation, reevaluate)
+                            }
                         }
                     }
                     .scenePadding()
@@ -63,6 +83,7 @@ struct SecondTabView: View {
         }
         .onChange(of: query.passengers, reevaluate)
         .onChange(of: query.tripType, reevaluate)
+        .task { await manager.fetchStations() }
     }
     
     private func reevaluate() {
@@ -73,12 +94,12 @@ struct SecondTabView: View {
         
         if query.tripType == .oneWay || query.tripType == .roundTrip {
             let crossing: QueryModel.CrossingModel = query.crossings[0]
-            isDisabled = crossing.sourceStation == "" || crossing.destinationStation == ""
+            isDisabled = crossing.sourceStation == nil || crossing.destinationStation == nil
             return
         }
         
         for crossing in query.crossings {
-            if crossing.sourceStation == "" || crossing.destinationStation == "" {
+            if crossing.sourceStation == nil || crossing.destinationStation == nil {
                 isDisabled = true
                 return
             }
@@ -89,10 +110,15 @@ struct SecondTabView: View {
     }
     
     private var crossings: [QueryModel.CrossingModel] {
-        query.tripType == .multiDestination ? query.crossings : [query.crossings[0]]
+        if query.tripType != .multiDestination { return [query.crossings[0]] }
+        
+        var crossings = query.crossings
+        crossings.append(QueryModel.CrossingModel(.addButton))
+        
+        return crossings
     }
 }
 
 #Preview {
-    ContentView()
+    SecondTabView()
 }

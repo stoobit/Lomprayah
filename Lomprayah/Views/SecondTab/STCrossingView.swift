@@ -29,7 +29,7 @@ struct STCrossingView: View {
                     .scaleEffect(x: 1, y: -1)
             }
             
-            DatePicker(selection: $crossing.date, displayedComponents: .date) {
+            DatePicker(selection: $crossing.date, in: range,  displayedComponents: .date) {
                 HStack {
                     Image(systemName: "calendar")
                         .foregroundStyle(Color.accent)
@@ -45,7 +45,7 @@ struct STCrossingView: View {
             .background(.background.secondary)
             
             if query.tripType == .roundTrip {
-                DatePicker(selection: $query.crossings[1].date, displayedComponents: .date) {
+                DatePicker(selection: $query.crossings[1].date, in: range, displayedComponents: .date) {
                     HStack {
                         Image(systemName: "calendar")
                             .foregroundStyle(Color.accent)
@@ -69,5 +69,9 @@ struct STCrossingView: View {
             )
         )
         .modifier(STSwipeAction(isEnabled: crossing.type == .other))
+    }
+    
+    private var range: ClosedRange<Date> {
+        return Date.now...Date.distantFuture
     }
 }
