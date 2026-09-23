@@ -62,7 +62,7 @@ struct SecondTabView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .scrollEdgeEffectStyle(.soft, for: .bottom)
                 .safeAreaBar(edge: .bottom) {
-                    STSearchButton(query: query, action: {})
+                    STSearchButton(query: query)
                         .offset(y: isDisabled ? (proxy.safeAreaInsets.bottom * 2) : 0)
                         .animation(.bouncy, value: isDisabled)
                 }

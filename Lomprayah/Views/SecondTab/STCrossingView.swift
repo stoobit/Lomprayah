@@ -11,6 +11,8 @@ struct STCrossingView: View {
     @Bindable var query: QueryModel
     @Bindable var crossing: QueryModel.CrossingModel
     
+    @State private var isRemovalAnimation: Bool = false
+    
     var body: some View {
         VStack(spacing: 1) {
             HStack(spacing: 1) {
@@ -65,10 +67,16 @@ struct STCrossingView: View {
         .transition(
             .asymmetric(
                 insertion: .push(from: .bottom),
-                removal: .push(from: .top)
+                removal: isRemovalAnimation ? .push(from: .trailing) : .push(from: .top)
             )
         )
-        .modifier(STSwipeAction(isEnabled: crossing.type == .other))
+        .crossingSwipe(isEnabled: crossing.type == .other) {
+            withAnimation(.bouncy) {
+                query.crossings.removeAll(where: { $0.id == crossing.id })
+            }
+        } onPresentationChanged: {
+            isRemovalAnimation = $0
+        }
     }
     
     private var range: ClosedRange<Date> {

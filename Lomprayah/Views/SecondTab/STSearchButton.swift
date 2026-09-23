@@ -9,10 +9,10 @@ import SwiftUI
 
 struct STSearchButton: View {
     @Bindable var query: QueryModel
-    var action: () -> Void
+    @State private var isPresented: Bool = false
     
     var body: some View {
-        Button(action: action) {
+        Button(action: { isPresented.toggle() }) {
             Label("Search", systemImage: "magnifyingglass")
                 .font(.headline)
                 .padding(7)
@@ -22,5 +22,8 @@ struct STSearchButton: View {
         .buttonSizing(.flexible)
         .tint(.brandRed)
         .scenePadding()
+        .navigationDestination(isPresented: $isPresented) {
+            Text("Hi")
+        }
     }
 }
