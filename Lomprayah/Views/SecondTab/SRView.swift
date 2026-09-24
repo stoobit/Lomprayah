@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct SRView: View {
+    @Environment(SecondTabManager.self) private var manager
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
@@ -51,7 +52,7 @@ struct SRView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.top, topPadding)
                     .glassEffect(.regular.tint(
-                        .white.opacity(0.42)
+                        .white.opacity(0.5)
                     ), in: .rect)
                     .background {
                         Image(.header)
@@ -78,11 +79,38 @@ struct SRView: View {
                 }
             }
         }
+        .task { await fetch() }
+    }
+    
+    private func fetch() async {
+        do {
+            let date = Calendar.current.date(byAdding: .day, value: 10, to: .now) ?? .now
+            guard let url = URLComposer.tripRequestURL(sourceID: "10", destinationID: "11", date: date) else {
+                return
+            }
+            
+            print(url)
+            
+            let (data, response) = try await URLSession.shared.data(from: url)
+            
+            struct Payload: Codable {
+                let items: [TripModel]
+                let error: String?
+            }
+            
+            let decoder = JSONDecoder()
+            let result = try decoder.decode(Payload.self, from: data)
+            
+            print(result)
+        } catch {
+            
+        }
     }
 }
 
 #Preview {
     NavigationStack {
         SRView()
+            .environment(SecondTabManager())
     }
 }

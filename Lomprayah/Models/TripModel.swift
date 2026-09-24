@@ -26,15 +26,6 @@ struct TripModel: Codable {
     let benefits: [String]
 }
 
-enum URLComposer {
-    static func tripRequestURL(sourceID SID: String, destinationID DID: String, date: Date) -> URL? {
-        let path = "https://lomprayah.com/api/quota"
-        let date = date.formatted(.iso8601.year().month().day().dateSeparator(.dash))
-        
-        let url = "\(path)?sourceStationId=\(SID)&destinationStationId=\(DID)&travelDate=\(date)"
-        return URL(string: url)
-    }
-}
 
 #Playground {
     let date = Calendar.current.date(byAdding: .day, value: 10, to: .now) ?? .now
